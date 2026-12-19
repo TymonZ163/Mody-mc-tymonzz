@@ -1,38 +1,3 @@
-<!-- 
-    <!DOCTYPE html>
-    <html lang="pl">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" author="tymonzz">
-        <title>Mody - Tymonzz</title>
-
-        <style>
-      html, body {
-        height: 100%;
-        margin: 0;
-      }
-
-      body {
-        background-image: url("tlo.png");
-        background-size: cover; /* dopasowuje obraz do ekranu */
-        background-repeat: no-repeat; /* nie powtarza */
-        background-position: center center; /* centrowanie */
-        background-attachment: fixed; 
-      }
-    </style>
-
-    </head>
-    <body>
-        <center>
-            <h1 style="color: white;">Let's do furniure</h1><br>
-            <a href="letsdo-furniture-forge-tymonzz-1.0.4.jar" download>Pobierz moda</a><br>
-            <h1 style="color: white;">Let's do beach party</h1><br>
-            <a href="letsdo-beachparty-tymonzz3.jar" download>Pobierz moda</a><br>
-        </center>
-    </body>
-    </html>
--->
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -70,8 +35,8 @@
   }
 
   .panel{
-    width: min(100%, 640px);
-    max-width: 640px;
+    width: min(100%, 900px);
+    max-width: 900px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -148,13 +113,40 @@
     color: var(--muted);
   }
 
+  .actions{
+    display:flex;
+    gap:8px;
+    flex-shrink:0;
+  }
+
+  .version-select{
+    padding: 8px 5px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    cursor:pointer;
+    transition: all 0.15s ease;
+  }
+  .version-select:hover{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #12161c;
+  }
+  .version-select option{
+    background: var(--surface);
+    color: var(--text);
+  }
+
   .download-btn{
     flex-shrink:0;
     display:flex;
     align-items:center;
     justify-content:center;
     gap:8px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: transparent;
@@ -227,6 +219,20 @@
       grid-row: 1 / span 2;
     }
 
+    .actions {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .actions .download-btn {
+      flex: 1;
+    }
+
+    .version-select {
+      min-height: 50px;
+      font-size: 15px;
+    }
+
     .download-btn {
       width: 100%;
       grid-column: 1 / -1;
@@ -268,60 +274,107 @@
 
   <div class="file-list">
 
-    <div class="file-row">
+    <div class="file-row" data-mod>
       <div class="file-icon">JAR</div>
       <div class="file-info">
         <div class="file-name">Let's do beachparty</div>
-        <div class="file-meta">23.2 MB · 1.20.1 · Zmienione piosenki</div>
+        <div class="file-meta" data-meta></div>
       </div>
-      <a href="letsdo-beachparty-tymonzz3.jar" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        Pobierz
-      </a>
+      <div class="actions">
+        <select class="version-select" aria-label="Wersja Minecrafta">
+          <option value="1.20.1"
+                  data-file="letsdo-beachparty-tymonzz-Forge-1.20.1.jar"
+                  data-size="23.2 MB"
+                  data-note="Zmienione piosenki">1.20.1-Forge</option>
+        </select>
+        <a href="#" class="download-btn" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Pobierz
+        </a>
+      </div>
     </div>
 
-    <div class="file-row">
+    <div class="file-row" data-mod>
       <div class="file-icon">JAR</div>
       <div class="file-info">
         <div class="file-name">Let's do furniture</div>
-        <div class="file-meta">3 MB · 1.20.1 · Zmieniony crafting blueprinta</div>
+        <div class="file-meta" data-meta></div>
       </div>
-      <a href="letsdo-furniture-tymonzz-1.0.5.jar" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        Pobierz
-      </a>
+      <div class="actions">
+        <select class="version-select" aria-label="Wersja Minecrafta">
+          <option value="1.20.1"
+                  data-file="letsdo-furniture-tymonzz-Forge-1.20.1.jar"
+                  data-size="3 MB"
+                  data-note="Zmieniony crafting blueprinta">1.20.1-Forge</option>
+        </select>
+        <a href="#" class="download-btn" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Pobierz
+        </a>
+      </div>
     </div>
 
-    <div class="file-row">
+    <div class="file-row" data-mod>
       <div class="file-icon">JAR</div>
       <div class="file-info">
         <div class="file-name">The Roads More Travelled</div>
-        <div class="file-meta">217 KB · 1.21.1 · Naprawa świecących się bloków</div>
+        <div class="file-meta" data-meta></div>
       </div>
-      <a href="trmt-3.1-tymonzz-final-ver.jar" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        Pobierz
-      </a>
+      <div class="actions">
+        <select class="version-select" aria-label="Wersja Minecrafta">
+          <option value="1.21.1"
+                  data-file="trmt-tymonzz-neoforge-1.21.1.jar"
+                  data-size="217 KB"
+                  data-note="Naprawa świecących się bloków">1.21.1-NeoForge</option>
+        </select>
+        <a href="#" class="download-btn" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Pobierz
+        </a>
+      </div>
     </div>
 
-    <div class="file-row">
+    <div class="file-row" data-mod>
       <div class="file-icon">JAR</div>
       <div class="file-info">
         <div class="file-name">Better End - Trinkets</div>
-        <div class="file-meta">91.5 MB · 1.21.1 · Elytra w slocie Trinkets już nie pierdzi i nie generuje particli</div>
+        <div class="file-meta" data-meta></div>
       </div>
-      <a href="betterend-trinkets.zip" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        Pobierz
-      </a>
+      <div class="actions">
+        <select class="version-select" aria-label="Wersja Minecrafta">
+          <option value="1.21.1"
+                  data-file="betterend-trinkets-fabric-1.21.1.zip"
+                  data-size="91.5 MB"
+                  data-note="Elytra w slocie Trinkets już nie pierdzi i nie generuje particli">1.21.1-Fabric</option>
+        </select>
+        <a href="#" class="download-btn" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Pobierz
+        </a>
+      </div>
     </div>
 
   </div>
 
-  <div class="panel-footer">4 pliki · 117.9 MB łącznie</div>
+  <div class="panel-footer">4 pliki · 117.9 MB łącznie · tymonzz</div>
 </div>
+
+<script>
+  document.querySelectorAll('[data-mod]').forEach(row => {
+    const select = row.querySelector('.version-select');
+    const link   = row.querySelector('[data-download]');
+    const meta   = row.querySelector('[data-meta]');
+
+    function update(){
+      const o = select.selectedOptions[0];
+      link.href = o.dataset.file;
+      meta.textContent = `${o.dataset.size} · ${o.dataset.note}`;
+    }
+
+    select.addEventListener('change', update);
+    update();
+  });
+</script>
 
 </body>
 </html>
-
-
